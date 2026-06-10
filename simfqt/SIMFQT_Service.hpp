@@ -4,6 +4,8 @@
 // //////////////////////////////////////////////////////////////////////
 // Import section
 // //////////////////////////////////////////////////////////////////////
+// STL
+#include <memory>
 // StdAir
 #include <stdair/stdair_basic_types.hpp>
 #include <stdair/stdair_service_types.hpp>
@@ -229,9 +231,14 @@ namespace SIMFQT {
     SIMFQT_Service();
 
     /**
-     * Copy constructor.
+     * Copy constructor (deleted).
      */
-    SIMFQT_Service (const SIMFQT_Service&);
+    SIMFQT_Service (const SIMFQT_Service&) = delete;
+
+    /**
+     * Copy assignment operator (deleted).
+     */
+    SIMFQT_Service& operator= (const SIMFQT_Service&) = delete;
 
     /**
      * Initialise the STDAIR service (including the log service).
@@ -301,7 +308,7 @@ namespace SIMFQT {
     /**
      * SimFQT context.
      */
-    SIMFQT_ServiceContext* _simfqtServiceContext;
+    std::unique_ptr<SIMFQT_ServiceContext> _simfqtServiceContext;
   };
 }
 #endif // __SIMFQT_SVC_SIMFQT_SERVICE_HPP

@@ -104,7 +104,8 @@ namespace SIMFQT {
      * Copy constructor.
      */
     SIMFQT_ServiceContext (const SIMFQT_ServiceContext&);
-        
+
+  public:
     /**
      * Destructor.
      */

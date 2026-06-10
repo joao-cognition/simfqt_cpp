@@ -25,7 +25,7 @@ namespace SIMFQT {
   
   // ////////////////////////////////////////////////////////////////////
   stdair::STDAIR_Service& SIMFQT_ServiceContext::getSTDAIR_Service() const {
-    assert (_stdairService != NULL);
+    assert (_stdairService != nullptr);
     return *_stdairService;
   }
 
