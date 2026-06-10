@@ -107,7 +107,7 @@ namespace SIMFQT {
 
     // If no fare rule has the same origin and destination airports, the pricing
     // is not possible, throw an exception.
-    if (lAirportPair_ptr == NULL) { 
+    if (lAirportPair_ptr == nullptr) { 
       STDAIR_LOG_ERROR ("No available fare rule for the "
                         << "Origin-Destination pair: "
                         << lAirportPairKey.toString());
@@ -116,7 +116,7 @@ namespace SIMFQT {
                                           + lAirportPairKey.toString());
     }
     // Sanity check.
-    assert(lAirportPair_ptr != NULL);
+    assert(lAirportPair_ptr != nullptr);
 
     // Fare rule(s) with the same origin and destination airports exist(s), now
     // the date range need to be checked.
@@ -153,7 +153,7 @@ namespace SIMFQT {
          itDateRange != lFareDatePeriodList.end(); ++itDateRange) {
 
       const stdair::DatePeriod* lCurrentFareDatePeriod_ptr = *itDateRange ;
-      assert (lCurrentFareDatePeriod_ptr != NULL);
+      assert (lCurrentFareDatePeriod_ptr != nullptr);
 
       // Select the fare rules having a corresponding date range.
       const bool isDepartureDateValid =
@@ -200,7 +200,7 @@ namespace SIMFQT {
          itPosChannel != lFarePosChannelList.end();
          ++itPosChannel) {
       const stdair::PosChannel* lCurrentFarePosChannel_ptr = *itPosChannel;
-      assert (lCurrentFarePosChannel_ptr != NULL);
+      assert (lCurrentFarePosChannel_ptr != nullptr);
 
       // Get the point-of-sale and channel of the current fare rule.
       const stdair::CityCode_T& lCurrentPointOfSale =
@@ -246,7 +246,7 @@ namespace SIMFQT {
          itTimeRange != lFareTimePeriodList.end();
          ++itTimeRange) {
       const stdair::TimePeriod* lCurrentFareTimePeriod_ptr = *itTimeRange ;
-      assert (lCurrentFareTimePeriod_ptr != NULL);
+      assert (lCurrentFareTimePeriod_ptr != nullptr);
 
       // Select the fare rules having a corresponding time range.
       const bool isDepartureTimeValid =
@@ -318,7 +318,7 @@ namespace SIMFQT {
          ++itFareFeatures) {
       const stdair::FareFeatures* lCurrentFareFeatures_ptr =
         *itFareFeatures;
-      assert (lCurrentFareFeatures_ptr != NULL);
+      assert (lCurrentFareFeatures_ptr != nullptr);
 
       // Does the current fare features correspond to a correct trip
       // type?
@@ -389,7 +389,7 @@ namespace SIMFQT {
          ++itAirlineClassList) {
       const stdair::AirlineClassList* lCurrentAirlineClassList_ptr =
         *itAirlineClassList;
-      assert (lCurrentAirlineClassList_ptr != NULL);
+      assert (lCurrentAirlineClassList_ptr != nullptr);
 
       lCorrectAirlineRule = true;
       lAtLeastOneDifferentAirline = false;

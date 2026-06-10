@@ -32,11 +32,18 @@ namespace SIMFQT {
 
     /**
      * Destructor.
-     *
-     * The Destruction put the _instance to NULL in order to be clean
-     * for the next FacSimfqtServiceContext::instance().
      */
     ~FacSimfqtServiceContext();
+
+    /**
+     * Copy constructor (deleted to ensure the singleton pattern).
+     */
+    FacSimfqtServiceContext (const FacSimfqtServiceContext&) = delete;
+
+    /**
+     * Copy assignment operator (deleted to ensure the singleton pattern).
+     */
+    FacSimfqtServiceContext& operator= (const FacSimfqtServiceContext&) = delete;
 
     /**
      * Create a new ServiceContext object.
@@ -55,13 +62,6 @@ namespace SIMFQT {
      * This constructor is protected in order to ensure the singleton pattern.
      */
     FacSimfqtServiceContext() {}
-
-
-  private:
-    /**
-     * The unique instance.
-     */
-    static FacSimfqtServiceContext* _instance;
   };
 
 }

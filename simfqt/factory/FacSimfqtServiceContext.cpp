@@ -3,6 +3,7 @@
 // //////////////////////////////////////////////////////////////////////
 // STL
 #include <cassert>
+#include <memory>
 // StdAir
 #include <stdair/service/FacSupervisor.hpp>
 // SimFQT
@@ -11,36 +12,29 @@
 
 namespace SIMFQT {
 
-  FacSimfqtServiceContext* FacSimfqtServiceContext::_instance = NULL;
-
   // //////////////////////////////////////////////////////////////////////
   FacSimfqtServiceContext::~FacSimfqtServiceContext() {
-    _instance = NULL;
   }
 
   // //////////////////////////////////////////////////////////////////////
   FacSimfqtServiceContext& FacSimfqtServiceContext::instance() {
-
-    if (_instance == NULL) {
-      _instance = new FacSimfqtServiceContext();
-      assert (_instance != NULL);
-      
-      stdair::FacSupervisor::instance().registerServiceFactory (_instance);
-    }
-    return *_instance;
+    static FacSimfqtServiceContext inst;
+    static bool lRegistered =
+      (stdair::FacSupervisor::instance().registerServiceFactory (&inst), true);
+    (void) lRegistered;
+    return inst;
   }
 
   // //////////////////////////////////////////////////////////////////////
   SIMFQT_ServiceContext& FacSimfqtServiceContext::create() {
-    SIMFQT_ServiceContext* aServiceContext_ptr = NULL;
+    std::unique_ptr<SIMFQT_ServiceContext> aServiceContext_ptr (
+      new SIMFQT_ServiceContext());
+    SIMFQT_ServiceContext& lServiceContext = *aServiceContext_ptr;
 
-    aServiceContext_ptr = new SIMFQT_ServiceContext();
-    assert (aServiceContext_ptr != NULL);
+    // The new object is added to the service pool
+    _pool.push_back (std::move (aServiceContext_ptr));
 
-    // The new object is added to the Bom pool
-    _pool.push_back (aServiceContext_ptr);
-
-    return *aServiceContext_ptr;
+    return lServiceContext;
   }
 
 }

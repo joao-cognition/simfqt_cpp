@@ -23,18 +23,13 @@
 namespace SIMFQT {
 
   // //////////////////////////////////////////////////////////////////////
-  SIMFQT_Service::SIMFQT_Service() : _simfqtServiceContext (NULL) {
-    assert (false);
-  }
-
-  // //////////////////////////////////////////////////////////////////////
-  SIMFQT_Service::SIMFQT_Service (const SIMFQT_Service& iService) {
+  SIMFQT_Service::SIMFQT_Service() : _simfqtServiceContext (nullptr) {
     assert (false);
   }
 
   // ////////////////////////////////////////////////////////////////////
   SIMFQT_Service::SIMFQT_Service (const stdair::BasLogParams& iLogParams)
-    : _simfqtServiceContext (NULL) {
+    : _simfqtServiceContext (nullptr) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -55,7 +50,7 @@ namespace SIMFQT {
   // ////////////////////////////////////////////////////////////////////
   SIMFQT_Service::SIMFQT_Service (const stdair::BasLogParams& iLogParams,
                                   const stdair::BasDBParams& iDBParams)
-    : _simfqtServiceContext (NULL) {
+    : _simfqtServiceContext (nullptr) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -76,7 +71,7 @@ namespace SIMFQT {
   // ////////////////////////////////////////////////////////////////////
   SIMFQT_Service::
   SIMFQT_Service (stdair::STDAIR_ServicePtr_T ioSTDAIR_Service_ptr)
-    : _simfqtServiceContext (NULL) {
+    : _simfqtServiceContext (nullptr) {
 
     // Initialise the service context
     initServiceContext();
@@ -98,17 +93,17 @@ namespace SIMFQT {
 
   // //////////////////////////////////////////////////////////////////////
   void SIMFQT_Service::finalise() {
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
     // Reset the (Boost.)Smart pointer pointing on the STDAIR_Service object.
     _simfqtServiceContext->reset();
+    // Release the service context
+    _simfqtServiceContext.reset();
   }
 
   // //////////////////////////////////////////////////////////////////////
   void SIMFQT_Service::initServiceContext() {
     // Initialise the service context
-    SIMFQT_ServiceContext& lSIMFQT_ServiceContext = 
-      FacSimfqtServiceContext::instance().create();
-    _simfqtServiceContext = &lSIMFQT_ServiceContext;
+    _simfqtServiceContext.reset (new SIMFQT_ServiceContext());
   }
 
   // ////////////////////////////////////////////////////////////////////
@@ -117,7 +112,7 @@ namespace SIMFQT {
                     const bool iOwnStdairService) {
 
     // Retrieve the SimFQT service context
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
 
     // Store the STDAIR service object within the (SimFQT) service context
@@ -138,7 +133,7 @@ namespace SIMFQT {
      */
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr = 
       boost::make_shared<stdair::STDAIR_Service> (iLogParams, iDBParams);
-    assert (lSTDAIR_Service_ptr != NULL);
+    assert (lSTDAIR_Service_ptr != nullptr);
     
     return lSTDAIR_Service_ptr;
   }
@@ -155,7 +150,7 @@ namespace SIMFQT {
      */
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr = 
       boost::make_shared<stdair::STDAIR_Service> (iLogParams);
-    assert (lSTDAIR_Service_ptr != NULL);
+    assert (lSTDAIR_Service_ptr != nullptr);
 
     return lSTDAIR_Service_ptr;
   }
@@ -171,11 +166,11 @@ namespace SIMFQT {
   parseAndLoad (const FareFilePath& iFareFilename) { 
 
     // Retrieve the SimFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SimFQT service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     // Retrieve the SimFQT service context and whether it owns the Stdair
     // service
@@ -223,11 +218,11 @@ namespace SIMFQT {
   void SIMFQT_Service::buildSampleBom() {
 
     // Retrieve the SimFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SimFQT service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     // Retrieve the SimFQT service context and whether it owns the Stdair
     // service
@@ -279,11 +274,11 @@ namespace SIMFQT {
   void SIMFQT_Service::clonePersistentBom () {
 
     // Retrieve the SimFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SimFQT service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     // Retrieve the SimFQT service context and whether it owns the Stdair
     // service
@@ -320,11 +315,11 @@ namespace SIMFQT {
   stdair::BookingRequestStruct SIMFQT_Service::buildBookingRequest(const bool isForCRS) {
 
     // Retrieve the SIMFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service has not "
                                                     "been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
   
@@ -344,11 +339,11 @@ namespace SIMFQT {
   buildSampleTravelSolutions(stdair::TravelSolutionList_T& ioTravelSolutionList){
 
     // Retrieve the SIMFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service has not "
                                                     "been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
     
@@ -365,11 +360,11 @@ namespace SIMFQT {
   std::string SIMFQT_Service::csvDisplay() const {
 
     // Retrieve the SIMFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SimFQT service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
   
@@ -392,11 +387,11 @@ namespace SIMFQT {
   csvDisplay (const stdair::TravelSolutionList_T& ioTravelSolutionList) const {
 
     // Retrieve the Simfqt service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service has not "
                                                     "been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     // Retrieve the Simfqt service context
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
@@ -416,11 +411,11 @@ namespace SIMFQT {
               const stdair::Date_T& iDepartureDate) const {
 
     // Retrieve the SIMFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
   
@@ -437,11 +432,11 @@ namespace SIMFQT {
   std::string SIMFQT_Service::list() const {
 
     // Retrieve the SIMFQT service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
   
@@ -460,11 +455,11 @@ namespace SIMFQT {
          const stdair::Date_T& iDepartureDate) const {
     std::ostringstream oFlightListStr;
 
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The Simfqt service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
 
     // Retrieve the STDAIR service object from the (SIMFQT) service context
@@ -481,11 +476,11 @@ namespace SIMFQT {
                stdair::TravelSolutionList_T& ioTravelSolutionList) {
     
     // Retrieve the Simfqt service context
-    if (_simfqtServiceContext == NULL) {
+    if (_simfqtServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SimFQT service "
                                                     "has not been initialised");
     }
-    assert (_simfqtServiceContext != NULL);
+    assert (_simfqtServiceContext != nullptr);
 
     SIMFQT_ServiceContext& lSIMFQT_ServiceContext = *_simfqtServiceContext;
 

@@ -36,7 +36,7 @@ namespace SIMFQT {
     // create it and link it to the ioBomRoot object.
     stdair::AirportPair* lAirportPair_ptr = stdair::BomManager::
       getObjectPtr<stdair::AirportPair> (ioBomRoot, lAirportPairKey.toString());
-    if (lAirportPair_ptr == NULL) {
+    if (lAirportPair_ptr == nullptr) {
       lAirportPair_ptr =
         &stdair::FacBom<stdair::AirportPair>::instance().
         create (lAirportPairKey);
@@ -44,7 +44,7 @@ namespace SIMFQT {
       stdair::FacBomManager::linkWithParent (ioBomRoot, *lAirportPair_ptr);
     }
     // Sanity check.
-    assert (lAirportPair_ptr != NULL);
+    assert (lAirportPair_ptr != nullptr);
 
     stdair::AirportPair& lAirportPair = *lAirportPair_ptr;
     // Generate the date-period object corresponding to the given
@@ -72,7 +72,7 @@ namespace SIMFQT {
     stdair::DatePeriod* lFareDatePeriod_ptr = stdair::BomManager::
       getObjectPtr<stdair::DatePeriod> (iAirportPair, 
                                         lFareDatePeriodKey.toString());
-    if (lFareDatePeriod_ptr == NULL) {
+    if (lFareDatePeriod_ptr == nullptr) {
       lFareDatePeriod_ptr = &stdair::FacBom<stdair::DatePeriod>::instance().
         create (lFareDatePeriodKey);
       stdair::FacBomManager::addToListAndMap (iAirportPair,
@@ -81,7 +81,7 @@ namespace SIMFQT {
                                              *lFareDatePeriod_ptr);
     }
     // Sanity check.
-    assert (lFareDatePeriod_ptr != NULL);
+    assert (lFareDatePeriod_ptr != nullptr);
 
     stdair::DatePeriod& lDateRange = *lFareDatePeriod_ptr;
     // Generate the point_of_sale-channel object corresponding to
@@ -107,7 +107,7 @@ namespace SIMFQT {
     stdair::PosChannel* lFarePosChannel_ptr = stdair::BomManager::
       getObjectPtr<stdair::PosChannel> (iDatePeriod,
                                         lFarePosChannelKey.toString());
-    if (lFarePosChannel_ptr == NULL) {
+    if (lFarePosChannel_ptr == nullptr) {
       lFarePosChannel_ptr = &stdair::FacBom<stdair::PosChannel>::instance().
         create (lFarePosChannelKey);
       stdair::FacBomManager::addToListAndMap (iDatePeriod,
@@ -116,7 +116,7 @@ namespace SIMFQT {
                                              *lFarePosChannel_ptr);
     }
     // Sanity check.
-    assert (lFarePosChannel_ptr != NULL);
+    assert (lFarePosChannel_ptr != nullptr);
 
     stdair::PosChannel& lPosChannel = *lFarePosChannel_ptr;
     // Generate the time-period object corresponding to the given
@@ -145,7 +145,7 @@ namespace SIMFQT {
     stdair::TimePeriod* lFareTimePeriod_ptr = stdair::BomManager::
       getObjectPtr<stdair::TimePeriod> (iPosChannel,
                                         lFareTimePeriodKey.toString());
-    if (lFareTimePeriod_ptr == NULL) {
+    if (lFareTimePeriod_ptr == nullptr) {
       lFareTimePeriod_ptr = &stdair::FacBom<stdair::TimePeriod>::instance().
         create (lFareTimePeriodKey);
       stdair::FacBomManager::addToListAndMap (iPosChannel,
@@ -154,7 +154,7 @@ namespace SIMFQT {
                                              *lFareTimePeriod_ptr);
     }
     // Sanity check.
-    assert (lFareTimePeriod_ptr != NULL);
+    assert (lFareTimePeriod_ptr != nullptr);
 
     stdair::TimePeriod& lTimeRange = *lFareTimePeriod_ptr;
     // Generate the fare-features object corresponding to the given
@@ -191,17 +191,17 @@ namespace SIMFQT {
     stdair::FareFeatures* lFareFeatures_ptr = stdair::BomManager::
       getObjectPtr<stdair::FareFeatures> (iTimePeriod,
                                           lFareFeaturesKey.toString());
-    if (lFareFeatures_ptr == NULL) {
+    if (lFareFeatures_ptr == nullptr) {
       lFareFeatures_ptr = &stdair::FacBom<stdair::FareFeatures>::instance().
         create (lFareFeaturesKey);
-      assert(lFareFeatures_ptr != NULL); 
+      assert(lFareFeatures_ptr != nullptr); 
       stdair::FacBomManager::addToListAndMap (iTimePeriod,
                                               *lFareFeatures_ptr);
       stdair::FacBomManager::linkWithParent (iTimePeriod,
                                              *lFareFeatures_ptr);  
     }
     // Sanity check.
-    assert(lFareFeatures_ptr != NULL);
+    assert(lFareFeatures_ptr != nullptr);
     
     stdair::FareFeatures& lFareFeatures = *lFareFeatures_ptr;
     // Generate the airline-class list object corresponding to the
